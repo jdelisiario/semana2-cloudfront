@@ -17,6 +17,10 @@ jobs:
         aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
         aws-region: us-east-1
     - name: Sync com S3
-      run: aws s3 sync . s3://codemaster-jaciara-semana2-bucket2
+      run: |
+        aws s3 sync . s3://codemaster-jaciara-semana2-bucket2
     - name: Invalidar Cloudfront
-      run: aws cloudfront create-invalidation
+      run: |
+        aws cloudfront create-invalidation \
+          --distribution-id ${{ secrets.CLOUDFRONT_DISTRIBUTION_ID }} \
+          --paths "/*"
